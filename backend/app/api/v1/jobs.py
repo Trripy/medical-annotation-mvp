@@ -49,6 +49,7 @@ from app.services.export_scope import (
     get_job_image_annotation_counts,
 )
 from app.services.image_storage import InvalidImageError, save_uploaded_image
+from app.services.configured_visual_export import build_configured_visual_zip, visual_export_options
 from app.services.importers import import_labels_for_job
 from app.services.label_colors import is_color_conflict, normalize_hex_color, pick_distinct_label_color
 from app.services.labelme_export import build_job_labelme_zip
@@ -662,6 +663,11 @@ def export_job_labelme_post(
     return _export_job_archive(job_id, "labelme", request, db)
 
 
+@router.get("/{job_id}/export/configuration")
+def get_visual_export_options(job_id: int, db: Session = Depends(get_db)) -> dict:
+    return visual_export_options(_get_job_for_export(job_id, db), db)
+
+
 @router.get("/{job_id}/export/overlay")
 def export_job_overlay_images(
     job_id: int,
@@ -732,7 +738,11 @@ def _export_job_archive(
     export_range = request.export_range
 
     try:
-        if export_format == "labelme":
+        if request.configurations is not None:
+            archive = build_configured_visual_zip(job, db, export_format, request.configurations)
+            filename = build_job_export_filename(job, f"{export_format}_configured")
+            fallback = "configured_export.zip"
+        elif export_format == "labelme":
             archive = build_job_labelme_zip(
                 job,
                 db,

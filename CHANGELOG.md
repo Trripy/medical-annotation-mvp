@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- Detailed configuration for overlay, indexed-mask and color-mask exports, including multiple configurations in one ZIP, per-image label overrides and label co-occurrence filtering.
 - Research video name privacy mode for masking sensitive filenames across video annotation interfaces.
 
 ### Changed

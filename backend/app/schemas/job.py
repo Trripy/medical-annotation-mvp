@@ -102,10 +102,26 @@ class JobRead(BaseModel):
     thumbnail_url: str | None
 
 
+class VisualExportImageLabels(BaseModel):
+    image_id: int = Field(gt=0)
+    label_ids: list[int] = Field(default_factory=list)
+
+
+class VisualExportConfiguration(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    export_range: ExportRange = "all"
+    selected_image_ids: list[int] = Field(default_factory=list)
+    label_ids: list[int] = Field(min_length=1)
+    match_mode: Literal["keep_selected", "require_all"] = "keep_selected"
+    image_label_overrides: list[VisualExportImageLabels] = Field(default_factory=list)
+    include_original_images: bool = False
+
+
 class JobExportRequest(BaseModel):
     export_range: ExportRange | None = None
     include_original_images: bool = False
     selected_image_ids: list[int] = Field(default_factory=list)
+    configurations: list[VisualExportConfiguration] | None = Field(default=None, min_length=1, max_length=20)
 
 
 class JobExportImageRead(BaseModel):

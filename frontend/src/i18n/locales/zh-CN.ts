@@ -1,6 +1,22 @@
 import enUS from './en-US.ts'
 
 const zhCN: typeof enUS = {
+  detailedExport: {
+    title: '详细配置', back: '返回简单导出',
+    help: '为同一批图像建立多个独立方案，一次导出为 ZIP，每个方案存放在独立文件夹。',
+    formats: { overlay: '导出叠加图', 'indexed-mask': '导出索引 Mask', 'color-mask': '导出彩色 Mask', labelme: 'LabelMe' },
+    defaultName: '方案 {number}', name: '方案名称', add: '新增方案', copy: '复制当前方案', remove: '删除当前方案',
+    labels: '要导出的标签', labelHelp: '所选标签共同绘制在一张图像中；未选标签不绘制。分类标签不产生图像区域。',
+    rule: '图像筛选规则', keepSelected: '保留所选标签', requireAll: '必须同时包含所选标签',
+    keepHelp: '保留范围内的所有图像；缺少所选标签时输出空白 Mask 或没有叠加的原图。',
+    requireHelp: '只导出实际包含全部所选标签的图像；单张图像使用其单独设置的标签判断。',
+    overrideHelp: '下方可以单独修改每张图像的标签；“恢复方案设置”后继续跟随方案标签。搜索只影响列表，图像范围由上方设置决定。',
+    indexHelp: '背景为 0，标签索引沿用任务原编号，不随筛选重新编号。ZIP 中的 manifest.json 提供编号、颜色和导出清单。',
+    inherited: '跟随方案标签', reset: '恢复方案设置', included: '本方案将导出', excluded: '不符合本方案范围或筛选规则',
+    imageCount: '{count} 张图像', summary: '{count} 个方案，共导出 {images} 张结果图',
+    validation: '每个方案必须填写名称、至少选择一个标签，并匹配至少一张图像。',
+    submit: '导出全部方案', loadFailed: '无法加载导出配置，请刷新重试。', showMore: '显示更多图像',
+  },
   common: {
     appName: '医学标注平台',
     mvpWorkbench: 'MVP 工作台',

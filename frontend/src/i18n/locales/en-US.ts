@@ -1,4 +1,20 @@
 const enUS = {
+  detailedExport: {
+    title: 'Detailed configuration', back: 'Back to simple export',
+    help: 'Create independent configurations for the same images. Download one ZIP with a separate folder for each configuration.',
+    formats: { overlay: 'Export overlays', 'indexed-mask': 'Export indexed masks', 'color-mask': 'Export color masks', labelme: 'LabelMe' },
+    defaultName: 'Configuration {number}', name: 'Configuration name', add: 'Add configuration', copy: 'Duplicate current', remove: 'Remove current',
+    labels: 'Labels to export', labelHelp: 'Selected labels are rendered together in one image. Other labels are omitted. Classification labels have no image regions.',
+    rule: 'Image matching rule', keepSelected: 'Keep selected labels', requireAll: 'Require all selected labels',
+    keepHelp: 'Keep all images in scope. Images without selected labels produce an empty mask or an unchanged original overlay.',
+    requireHelp: 'Only export images containing every selected label. Per-image label overrides also determine this rule.',
+    overrideHelp: 'Override the labels for individual images below, or reset them to inherit the configuration. Search only filters this list; image scope is set above.',
+    indexHelp: 'Background is 0. Label indices retain their original task numbering across configurations. manifest.json records indices, colors and exported files.',
+    inherited: 'Inherit configuration labels', reset: 'Reset to configuration', included: 'Will be exported', excluded: 'Outside scope or does not match',
+    imageCount: '{count} images', summary: '{count} configurations, {images} result images',
+    validation: 'Each configuration needs a name, at least one label, and at least one matching image.',
+    submit: 'Export all configurations', loadFailed: 'Could not load export configuration. Please retry.', showMore: 'Show more images',
+  },
   common: {
     appName: 'Medical Annotation',
     mvpWorkbench: 'MVP Workbench',

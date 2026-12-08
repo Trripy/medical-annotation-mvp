@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import AppSidebar from '../components/AppSidebar.vue'
+import ConfiguredExportDialog from '../components/ConfiguredExportDialog.vue'
 import { useAdminStore } from '../stores/admin'
 import {
   useJobsStore,
@@ -50,6 +51,7 @@ const missingLabelPolicy = ref<MissingLabelPolicy>('auto_create')
 const importingLabels = ref(false)
 const importReport = ref<JobImportReport | null>(null)
 const exportDialogVisible = ref(false)
+const detailedExportVisible = ref(false)
 const exportTargetJob = ref<JobCard | null>(null)
 const exportTargetType = ref<JobExportFormat>('labelme')
 const exportRange = ref<JobExportRange>('all')
@@ -235,6 +237,7 @@ const exportCanSubmit = computed(() => canSubmitJobExport(exportRange.value, sel
 const isExportingTargetJob = computed(() => exportTargetJob.value ? jobsStore.isExporting(exportTargetJob.value.id) : false)
 
 function openExportOptions(job: JobCard, format: JobExportFormat) {
+  detailedExportVisible.value = false
   exportTargetJob.value = job
   exportTargetType.value = format
   exportRange.value = 'all'
@@ -250,6 +253,7 @@ function closeExportOptions() {
   }
 
   exportDialogVisible.value = false
+  detailedExportVisible.value = false
   exportTargetJob.value = null
   exportTargetType.value = 'labelme'
   exportRange.value = 'all'
@@ -975,7 +979,11 @@ async function confirmDeleteJob(job: JobCard) {
       </section>
     </div>
 
-    <div v-if="exportDialogVisible" class="app-modal-backdrop" @click.self="closeExportOptions">
+    <ConfiguredExportDialog v-if="detailedExportVisible && exportTargetJob" :job="exportTargetJob" :format="exportTargetType"
+      :initial-range="exportRange" :initial-selected-ids="[...selectedImageIds]" :initial-include-originals="includeOriginalImages"
+      @back="detailedExportVisible = false" @close="closeExportOptions" @completed="detailedExportVisible = false; closeExportOptions()" />
+
+    <div v-if="exportDialogVisible && !detailedExportVisible" class="app-modal-backdrop" @click.self="closeExportOptions">
       <section class="app-modal export-options-modal" @click.stop>
         <header class="export-options-modal-header">
           <div>
@@ -1047,6 +1055,9 @@ async function confirmDeleteJob(job: JobCard) {
         </div>
 
         <footer class="export-options-modal-footer">
+          <el-button v-if="exportTargetType !== 'labelme'" :disabled="isExportingTargetJob" @click="detailedExportVisible = true">
+            {{ t('detailedExport.title') }}
+          </el-button>
           <el-button
             :disabled="isExportingTargetJob"
             @click="closeExportOptions"

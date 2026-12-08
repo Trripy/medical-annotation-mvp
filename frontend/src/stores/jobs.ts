@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 
 import { apiUrl, resolveApiUrl } from '../utils/api'
+import type { ExportConfiguration } from '../utils/configuredExport'
 
 export type JobCard = {
   id: number
@@ -51,6 +52,7 @@ export type JobExportOptions = {
   exportRange?: JobExportRange
   includeOriginalImages?: boolean
   selectedImageIds?: number[]
+  configurations?: ExportConfiguration[]
 }
 
 export type JobExportImage = {
@@ -327,6 +329,7 @@ export const useJobsStore = defineStore('jobs', {
             export_range: exportRange,
             include_original_images: normalizedOptions.includeOriginalImages ?? false,
             selected_image_ids: exportRange === 'selected' ? normalizedOptions.selectedImageIds ?? [] : [],
+            ...(normalizedOptions.configurations ? { configurations: normalizedOptions.configurations } : {}),
           }),
         })
 
