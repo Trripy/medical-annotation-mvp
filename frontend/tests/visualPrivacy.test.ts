@@ -221,6 +221,7 @@ test('name coverage includes project cards, task headers, uploads, tracking dial
     ['views/AnnotatePage.vue', ['job?.name', 'image.filename', 'currentImage?.filename', 'result.filename', 'jobLayerOrder.currentJob']],
     ['views/DatasetsPage.vue', ['displayPath(file)', 'lastUpload.name', 'newProjectName', 'form.jobName']],
     ['components/VirtualFrameList.vue', ['frameDisplayName']],
+    ['components/ConfiguredExportDialog.vue', ['job.name', 'image.filename']],
   ] as const) {
     const markup = source(file).split('<template>')[1]
     for (const pattern of patterns) {
@@ -239,6 +240,15 @@ test('display blur leaves annotation overlays and export request generation unch
   assert.match(source('views/JobsPage.vue'), /buildJobExportPayload/)
   assert.doesNotMatch(source('utils/visualPrivacy.ts'), /fetch\(|\.value\s*=|setAttribute\(['"](?:src|value|style)/)
   assert.doesNotMatch(source('stores/privacy.ts'), /fetch\(|apiUrl|axios/)
+})
+
+test('configured exports redact displayed names and thumbnails without masking export configuration', () => {
+  const markup = source('components/ConfiguredExportDialog.vue').split('<template>')[1]
+  assert.match(markup, /<p v-visual-privacy="'name'"[^>]*>\{\{ job\.name \}\}/)
+  assert.match(markup, /<strong v-visual-privacy="'name'" :title="image\.filename"/)
+  assert.match(markup, /<el-checkbox v-visual-privacy="'name'"[^>]*:aria-label="image\.filename"/s)
+  assert.match(markup, /<img v-visual-privacy="'media'"/)
+  assert.doesNotMatch(source('utils/configuredExport.ts'), /visualPrivacy|visual-privacy/)
 })
 
 test('privacy is available in ordinary navigation, the image workspace, and research workspaces', () => {

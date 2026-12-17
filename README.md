@@ -190,6 +190,17 @@ The SAM 2 health endpoint will report unavailable if the model repository, check
 
 ## Development and releases
 
+### Configurable visual exports
+
+In a task's **Export** menu, choose **Overlays**, **Indexed masks**, or **Color masks**, then open **Detailed configuration**. LabelMe exports retain their existing options.
+
+- Add or duplicate up to 20 named configurations in one export. Each has its own image scope, label selection, and optional original images.
+- Choose **Keep selected labels** to retain every image in scope, or **Require all selected labels** to include only images containing every selected label.
+- Override the label selection for individual images, or reset an image to inherit its configuration. An explicitly empty override produces an empty mask in keep mode and is excluded in require-all mode.
+- Export all configurations as one ZIP with separate numbered folders. `manifest.json` records configurations, image IDs, source filenames, label colors and class indices. Indexed masks keep the existing task-wide numbering, with background index 0.
+
+Configuration choices affect exported files only; saved annotations and source images are unchanged. Configurations remain available while the detailed form is open; closing it does not save presets.
+
 ```bash
 # Backend tests
 cd backend
