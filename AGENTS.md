@@ -12,6 +12,8 @@ Production data is irreplaceable. Never automatically delete annotations, videos
 
 Never commit, push, tag, stash, reset, clean, or rewrite history unless the user explicitly requests it. Preserve unrelated dirty worktree changes.
 
+Use the personal repository `origin` (`https://github.com/Trripy/medical-annotation-mvp.git`) by default for requested fetch, pull, and push operations. Keep the team remote `official` configured, but use it only when the user explicitly requests the team repository. Do not automatically synchronize both remotes.
+
 ## Database
 
 Before a schema change, inspect Alembic current and heads, require one head, prefer additive migrations, and test from-scratch, previous-to-new, downgrade, and re-upgrade in a temporary database. Never edit `alembic_version` manually. Production migrations require an explicit deployment request.

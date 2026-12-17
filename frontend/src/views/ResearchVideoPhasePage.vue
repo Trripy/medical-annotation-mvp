@@ -2016,7 +2016,7 @@ function formatTimestamp(timestampMs: number | null | undefined) {
 
               <div v-if="isVideoCollapsed" class="research-player-compact-bar">
                 <div class="research-player-compact-meta">
-                  <strong :title="videoDisplayName">
+                  <strong v-visual-privacy="'name'" :title="videoDisplayName">
                     {{ videoDisplayName }}
                   </strong>
                   <span>{{ compactVideoTimeText }} / {{ totalVideoTimeText }}</span>
@@ -2032,6 +2032,7 @@ function formatTimestamp(timestampMs: number | null | undefined) {
               <div class="research-player-pane-body" :class="{ 'is-visually-collapsed': isVideoCollapsed }">
                 <div class="research-video-container">
                   <video
+                    v-visual-privacy="'media'"
                     ref="videoRef"
                     class="research-video-element"
                     :src="video?.file_url"
@@ -2285,7 +2286,7 @@ function formatTimestamp(timestampMs: number | null | undefined) {
               :value="profile.id"
             />
           </el-select>
-          <span class="research-phase-export-filename" :title="phaseExportFilenamePreview">{{ phaseExportFilenamePreview }}</span>
+          <span v-visual-privacy="'name'" class="research-phase-export-filename" :title="phaseExportFilenamePreview">{{ phaseExportFilenamePreview }}</span>
           <span v-if="hideResearchVideoNames" class="research-phase-export-privacy-note">{{ t('privacy.videoNames.exportWarning') }}</span>
         </div>
       </aside>

@@ -255,7 +255,7 @@ async function submitTrim() {
         </el-button>
         <div>
           <p class="eyebrow">{{ t('videoTrim.title') }}</p>
-          <h2 :title="sourceVideoDisplayName">{{ sourceVideoDisplayName }}</h2>
+          <h2 v-visual-privacy="'name'" :title="sourceVideoDisplayName">{{ sourceVideoDisplayName }}</h2>
         </div>
         <VideoNamePrivacyToggle />
       </header>
@@ -265,6 +265,7 @@ async function submitTrim() {
       <section v-if="sourceVideo" class="research-trim-workbench">
         <div class="research-trim-video-panel">
           <video
+            v-visual-privacy="'media'"
             ref="videoRef"
             class="research-trim-video"
             :src="sourceVideo.file_url"
@@ -342,6 +343,7 @@ async function submitTrim() {
             <h3>{{ t('videoTrim.create') }}</h3>
             <el-input
               v-model="outputName"
+              v-visual-privacy="'name'"
               :type="hideResearchVideoNames ? 'password' : 'text'"
               :placeholder="hideResearchVideoNames ? t('privacy.videoNames.description') : t('videoTrim.outputName')"
               autocomplete="off"

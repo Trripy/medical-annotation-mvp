@@ -349,6 +349,12 @@ const enUS = {
     storageRoot: 'Storage root: {path}',
   },
   privacy: {
+    visual: {
+      enable: 'Redact display',
+      disable: 'Show original display',
+      hidden: 'Redacted',
+      description: 'Blur project, job and image names and media on screen only. Original data and exports are unchanged.',
+    },
     videoNames: {
       hide: 'Hide video names',
       hidden: 'Video names hidden',

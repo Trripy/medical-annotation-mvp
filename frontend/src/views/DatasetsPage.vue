@@ -266,6 +266,7 @@ function localizeDatasetError(message: string): string {
             <div class="project-picker-row">
               <el-select
                 v-model="form.projectId"
+                v-visual-privacy="'name'"
                 :loading="loadingProjects"
                 filterable
                 :placeholder="t('datasets.selectProjectPlaceholder')"
@@ -275,7 +276,9 @@ function localizeDatasetError(message: string): string {
                   :key="project.id"
                   :label="project.name"
                   :value="project.id"
-                />
+                >
+                  <span v-visual-privacy="'name'">{{ project.name }}</span>
+                </el-option>
               </el-select>
               <el-button type="primary" plain @click="showProjectDialog = true">
                 <el-icon><Plus /></el-icon>
@@ -286,7 +289,7 @@ function localizeDatasetError(message: string): string {
 
           <label class="field-label">
             {{ t('datasets.jobName') }}
-            <el-input v-model="form.jobName" :placeholder="t('datasets.jobNamePlaceholder')" required />
+            <el-input v-model="form.jobName" v-visual-privacy="'name'" :placeholder="t('datasets.jobNamePlaceholder')" required />
           </label>
 
           <section class="label-builder">
@@ -361,7 +364,7 @@ function localizeDatasetError(message: string): string {
           <div v-if="selectedFiles.length" class="selected-file-list">
             <p>{{ t('datasets.selectedImagesPreview', { count: selectedFiles.length, shown: previewFiles.length }) }}</p>
             <div v-for="file in previewFiles" :key="`${file.name}-${file.size}-${file.lastModified}`" class="selected-file">
-              <span>{{ displayPath(file) }}</span>
+              <span v-visual-privacy="'name'">{{ displayPath(file) }}</span>
               <small>{{ Math.round(file.size / 1024) }} KB</small>
             </div>
             <p v-if="hiddenFileCount">{{ t('datasets.moreImagesNotShown', { count: hiddenFileCount }) }}</p>
@@ -372,7 +375,7 @@ function localizeDatasetError(message: string): string {
             <strong>{{ t('datasets.lastCreatedJob') }}</strong>
             <span>{{ t('common.projectWithId', { id: lastUpload.project_id }) }}</span>
             <span>{{ t('common.jobWithId', { id: lastUpload.id }) }}</span>
-            <span>{{ lastUpload.name }}</span>
+            <span v-visual-privacy="'name'">{{ lastUpload.name }}</span>
           </div>
         </section>
       </section>
@@ -381,7 +384,7 @@ function localizeDatasetError(message: string): string {
     <el-dialog v-model="showProjectDialog" :title="t('datasets.createProject')" width="420px">
       <label class="field-label">
         {{ t('datasets.projectName') }}
-        <el-input v-model="newProjectName" :placeholder="t('datasets.projectNamePlaceholder')" @keyup.enter="createProject" />
+        <el-input v-model="newProjectName" v-visual-privacy="'name'" :placeholder="t('datasets.projectNamePlaceholder')" @keyup.enter="createProject" />
       </label>
       <template #footer>
         <el-button @click="showProjectDialog = false">{{ t('common.cancel') }}</el-button>

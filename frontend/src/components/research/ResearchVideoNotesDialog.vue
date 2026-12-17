@@ -70,7 +70,7 @@ function saveNotes() {
     @update:model-value="(value: boolean) => emit('update:modelValue', value)"
   >
     <div class="research-video-notes-dialog">
-      <p class="research-video-notes-dialog__name">{{ videoName }}</p>
+      <p v-visual-privacy="'name'" class="research-video-notes-dialog__name">{{ videoName }}</p>
       <el-input
         v-model="noteDraft"
         type="textarea"

@@ -679,7 +679,7 @@ function formatFrameRange(start: number | null, end: number | null) {
                 </p>
                 <p>{{ t('researchVideos.videoNotes') }}: {{ row.video.notes || t('researchVideos.noNotes') }}</p>
                 <p v-if="row.trim.is_trimmed">
-                  {{ t('videoChecklist.sourceVideo') }}: {{ relatedVideoName(row.trim.source_video_id, row.trim.source_video_display_name) }}
+                  {{ t('videoChecklist.sourceVideo') }}: <span v-visual-privacy="'name'">{{ relatedVideoName(row.trim.source_video_id, row.trim.source_video_display_name) }}</span>
                   · {{ t('videoChecklist.keepRange') }} {{ formatFrameRange(row.trim.trim_start_frame, row.trim.trim_end_frame_exclusive) }}
                 </p>
                 <p v-else>{{ t('videoChecklist.notTrimmedDescription') }}</p>
@@ -714,6 +714,7 @@ function formatFrameRange(start: number | null, end: number | null) {
             <div class="checklist-video-cell">
               <div class="checklist-thumbnail">
                 <img
+                  v-visual-privacy="'media'"
                   v-if="thumbnailSrc(row) && !thumbnailFailed(row.video.id)"
                   :key="thumbnailSrc(row)"
                   :src="thumbnailSrc(row)"
@@ -728,7 +729,7 @@ function formatFrameRange(start: number | null, end: number | null) {
                 </el-tooltip>
               </div>
               <div>
-                <strong>{{ checklistVideoName(row) }}</strong>
+                <strong v-visual-privacy="'name'">{{ checklistVideoName(row) }}</strong>
                 <el-tag v-if="row.video.hidden_from_video_list" size="small" type="info">{{ t('researchVideos.hiddenBadge') }}</el-tag>
                 <small>ID {{ row.video.id }} · {{ formatDuration(row.video.duration_ms) }} · {{ row.video.frame_count }} {{ t('videoChecklist.frames') }}</small>
                 <small>{{ row.video.fps ? `${row.video.fps.toFixed(2)} fps` : t('common.unknown') }} · {{ formatDateTime(row.video.created_at, locale as SupportedLocale) }}</small>
@@ -803,7 +804,7 @@ function formatFrameRange(start: number | null, end: number | null) {
       <el-dialog v-model="phaseDialogVisible" :title="t('videoChecklist.selectPhaseLabels')" width="720px">
         <div v-if="phaseDialogItem" class="phase-export-list">
           <div class="phase-export-dialog-header">
-            <strong>{{ checklistVideoName(phaseDialogItem) }}</strong>
+            <strong v-visual-privacy="'name'">{{ checklistVideoName(phaseDialogItem) }}</strong>
             <el-button size="small" @click="selectLatestSubmittedForRow(phaseDialogItem)">{{ t('videoChecklist.selectLatestSubmitted') }}</el-button>
           </div>
           <div v-if="phaseDialogItem.phase.sets.length === 0" class="research-empty-state">{{ t('videoChecklist.noAnnotationSet') }}</div>
@@ -838,7 +839,7 @@ function formatFrameRange(start: number | null, end: number | null) {
           <p>{{ t('videoChecklist.selectedTrimCount', { count: previewResult.trim_export_count }) }}</p>
           <p>{{ t('videoChecklist.selectedPhaseCount', { count: previewResult.phase_export_count }) }}</p>
           <p>{{ t('videoChecklist.originalAndMappedCount', { original: previewResult.original_phase_export_count, mapped: previewResult.mapped_phase_export_count }) }}</p>
-          <p>{{ t('videoChecklist.downloadZip') }}: {{ hideResearchVideoNames ? t('privacy.videoNames.exportWarning') : previewResult.suggested_filename }}</p>
+          <p>{{ t('videoChecklist.downloadZip') }}: <span v-visual-privacy="'name'">{{ hideResearchVideoNames ? t('privacy.videoNames.exportWarning') : previewResult.suggested_filename }}</span></p>
           <el-alert v-for="warning in previewResult.warnings" :key="warning" :title="warning" type="warning" show-icon :closable="false" />
           <el-alert v-if="previewResult.invalid_items.length" :title="t('videoChecklist.invalidItems')" type="error" show-icon :closable="false">
             <ul>

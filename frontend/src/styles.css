@@ -5317,3 +5317,13 @@ button.server-video-selection-row:hover,
     grid-column: 1 / -1;
   }
 }
+
+.visual-privacy-name {
+  filter: blur(7px) !important;
+  user-select: none !important;
+}
+
+.visual-privacy-media {
+  filter: blur(28px) !important;
+  clip-path: inset(0);
+}

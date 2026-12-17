@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import ResearchVideoTaskNav from './ResearchVideoTaskNav.vue'
 import VideoNamePrivacyToggle from './VideoNamePrivacyToggle.vue'
+import VisualPrivacyToggle from '../VisualPrivacyToggle.vue'
 import type { ResearchTaskKey } from '../../utils/researchWorkflowUi.ts'
 
 defineProps<{
@@ -28,7 +29,7 @@ const { t } = useI18n()
       <span class="research-workspace-breadcrumb-separator">·</span>
       <span class="research-workspace-task-pill">{{ taskLabel }}</span>
 
-      <h1 class="research-workspace-title" :title="title">
+      <h1 v-visual-privacy="'name'" class="research-workspace-title" :title="title">
         {{ title }}
       </h1>
 
@@ -38,7 +39,10 @@ const { t } = useI18n()
         :current-frame-index="currentFrameIndex"
         :video-id="videoId"
       />
-      <VideoNamePrivacyToggle compact />
+      <div class="research-workspace-privacy-controls">
+        <VideoNamePrivacyToggle compact />
+        <VisualPrivacyToggle compact />
+      </div>
     </div>
 
     <div class="research-workspace-meta" :aria-label="t('accessibility.videoWorkspaceStatus')">
@@ -111,6 +115,12 @@ const { t } = useI18n()
 
 .research-workspace-task-nav {
   justify-self: end;
+}
+
+.research-workspace-privacy-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .research-workspace-meta {

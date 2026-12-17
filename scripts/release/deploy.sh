@@ -68,13 +68,13 @@ compose build frontend
 step="frontend deploy"
 compose up -d frontend
 step="backend start"
-SKIP_ALEMBIC=true "${PROJECT_ROOT}/scripts/backend_tmux_start.sh"
+SKIP_ALEMBIC=true "${PROJECT_ROOT}/scripts/backend_tmux_start.sh" 9>&-
 step="backend readiness"
 for _ in $(seq 1 90); do
-    curl --fail --silent http://127.0.0.1:8000/api/v1/health >/dev/null && break
+    curl --noproxy '*' --connect-timeout 3 --max-time 5 --fail --silent http://127.0.0.1:8000/api/v1/health >/dev/null && break
     sleep 1
 done
-curl --fail --silent http://127.0.0.1:8000/api/v1/health >/dev/null || die "Backend did not become ready."
+curl --noproxy '*' --connect-timeout 3 --max-time 5 --fail --silent http://127.0.0.1:8000/api/v1/health >/dev/null || die "Backend did not become ready."
 step="smoke test"
 "$(dirname "${BASH_SOURCE[0]}")/smoke_test.sh"
 write_deployment_result "${backup_dir}" "success" "complete" "${before_version}" "${before_commit}" "${before_db}"

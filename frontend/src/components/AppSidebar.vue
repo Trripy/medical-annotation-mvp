@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import LanguageSwitcher from './LanguageSwitcher.vue'
+import VisualPrivacyToggle from './VisualPrivacyToggle.vue'
 import { useAdminStore } from '../stores/admin'
 import {
   DEFAULT_USER_SETTINGS,
@@ -353,6 +354,7 @@ function closeSettingHelp() {
     <div class="sidebar-admin">
       <div class="sidebar-user-login">
         <LanguageSwitcher />
+        <VisualPrivacyToggle />
         <template v-if="currentUsername">
           <div class="current-user-label">{{ t('common.user') }}: {{ currentUsername }}</div>
           <el-button size="small" plain @click="openUserSettings">

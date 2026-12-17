@@ -2498,6 +2498,7 @@ defineExpose({
         class="annotation-image"
         :src="loadedImageUrl"
         :alt="image.filename"
+        v-visual-privacy="'media'"
         :style="imageStyle"
         crossorigin="anonymous"
         @load="applyViewForLoadedImage"

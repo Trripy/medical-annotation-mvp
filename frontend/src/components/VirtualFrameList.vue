@@ -181,7 +181,7 @@ defineExpose({
             type="button"
             @click="emit('select', entry.index)"
           >
-            <span>
+            <span v-visual-privacy="'name'">
               {{ frameDisplayName(entry.frame, entry.index) }}
             </span>
             <span class="frame-choice-badge review">

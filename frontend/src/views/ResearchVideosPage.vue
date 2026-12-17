@@ -572,7 +572,7 @@ async function deleteVideo(videoId: number, name: string) {
       <section class="research-video-grid">
         <article v-for="video in videoCards" :key="video.id" class="research-video-card">
           <div class="research-video-thumb">
-            <img v-if="video.thumbnail_url" :src="video.thumbnail_url" :alt="videoDisplayName(video)" />
+            <img v-if="video.thumbnail_url" v-visual-privacy="'media'" :src="video.thumbnail_url" :alt="videoDisplayName(video)" />
             <div v-else class="research-video-thumb-empty">
               <el-icon><VideoPlay /></el-icon>
             </div>
@@ -580,11 +580,11 @@ async function deleteVideo(videoId: number, name: string) {
 
           <div class="research-video-meta">
             <div class="research-video-title-row">
-              <h3>{{ videoDisplayName(video) }}</h3>
+              <h3 v-visual-privacy="'name'">{{ videoDisplayName(video) }}</h3>
               <span class="research-video-status" :class="video.status">{{ translateStatus(video.status, t) }}</span>
               <el-tag v-if="video.hidden_from_video_list" type="info">{{ t('researchVideos.hiddenBadge') }}</el-tag>
             </div>
-            <p class="research-video-filename">
+            <p v-visual-privacy="'name'" class="research-video-filename">
               {{ hideResearchVideoNames ? t('privacy.videoNames.description') : video.original_filename }}
             </p>
             <div class="research-video-stats">
@@ -759,7 +759,7 @@ async function deleteVideo(videoId: number, name: string) {
                       @click="browseServerDirectory(directory.relative_path)"
                     >
                       <el-icon><Folder /></el-icon>
-                      <span class="server-video-name" :title="directory.name">{{ directory.name }}</span>
+                      <span v-visual-privacy="'name'" class="server-video-name" :title="directory.name">{{ directory.name }}</span>
                       <span class="server-video-kind">{{ t('researchVideoImport.server.folder') }}</span>
                     </button>
 
@@ -769,7 +769,7 @@ async function deleteVideo(videoId: number, name: string) {
                       class="server-video-browser-row"
                     >
                       <el-icon><VideoPlay /></el-icon>
-                      <span class="server-video-name" :title="video.name">{{ video.name }}</span>
+                      <span v-visual-privacy="'name'" class="server-video-name" :title="video.name">{{ video.name }}</span>
                       <span>{{ formatBytes(video.size_bytes) }}</span>
                       <span>{{ formatDateTime(video.modified_at ?? '', locale as SupportedLocale) }}</span>
                       <el-button size="small" :loading="saving" @click="importSingleServerVideo(video)">
@@ -859,8 +859,8 @@ async function deleteVideo(videoId: number, name: string) {
                         @change="onScannedVideoCheckboxChange(video, $event)"
                       />
                       <span class="server-video-selection-file">
-                        <strong :title="video.name">{{ video.name }}</strong>
-                        <small :title="video.relative_path">{{ video.relative_path }}</small>
+                        <strong v-visual-privacy="'name'" :title="video.name">{{ video.name }}</strong>
+                        <small v-visual-privacy="'name'" :title="video.relative_path">{{ video.relative_path }}</small>
                       </span>
                       <span>{{ formatBytes(video.size_bytes) }}</span>
                       <span>{{ formatDateTime(video.modified_at ?? '', locale as SupportedLocale) }}</span>
@@ -893,7 +893,7 @@ async function deleteVideo(videoId: number, name: string) {
                   <header class="server-video-selection-header">
                     <div>
                       <h3>{{ t('researchVideoImport.steps.import') }}</h3>
-                      <p v-if="currentImportItem" :title="currentImportItem.relative_path">
+                      <p v-if="currentImportItem" v-visual-privacy="'name'" :title="currentImportItem.relative_path">
                         {{ t('researchVideoImport.server.currentItem', { name: currentImportItem.name }) }}
                       </p>
                     </div>
@@ -910,14 +910,14 @@ async function deleteVideo(videoId: number, name: string) {
                       :class="{ active: item.status === 'importing' }"
                     >
                       <span class="server-video-selection-file">
-                        <strong :title="item.name">{{ item.name }}</strong>
-                        <small :title="item.relative_path">{{ item.relative_path }}</small>
+                        <strong v-visual-privacy="'name'" :title="item.name">{{ item.name }}</strong>
+                        <small v-visual-privacy="'name'" :title="item.relative_path">{{ item.relative_path }}</small>
                       </span>
                       <span>{{ formatBytes(item.size_bytes) }}</span>
                       <el-tag size="small" :type="queueStatusTagType(item.status)">
                         {{ queueStatusLabel(item.status) }}
                       </el-tag>
-                      <span class="server-video-message">{{ item.message }}</span>
+                      <span v-visual-privacy="'name'" class="server-video-message">{{ item.message }}</span>
                     </div>
                   </div>
 

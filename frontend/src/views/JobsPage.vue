@@ -8,6 +8,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import AppSidebar from '../components/AppSidebar.vue'
 import { useAdminStore } from '../stores/admin'
+import { usePrivacyStore } from '../stores/privacy'
 import {
   useJobsStore,
   type JobExportImage,
@@ -33,6 +34,7 @@ const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
 const adminStore = useAdminStore()
+const privacyStore = usePrivacyStore()
 const jobsStore = useJobsStore()
 const usersStore = useUsersStore()
 const { jobs, loading, error, projects } = storeToRefs(jobsStore)
@@ -579,7 +581,7 @@ async function confirmDeleteProject(project: ProjectCard) {
 
   try {
     await ElMessageBox.confirm(
-      t('projects.deleteProjectConfirm', { name: project.name }),
+      t('projects.deleteProjectConfirm', { name: privacyStore.visualPrivacyEnabled ? t('common.projectWithId', { id: project.id }) : project.name }),
       t('projects.deleteProject'),
       {
         cancelButtonText: t('common.cancel'),
@@ -608,7 +610,7 @@ async function confirmDeleteJob(job: JobCard) {
 
   try {
     await ElMessageBox.confirm(
-      t('projects.deleteJobConfirm', { name: job.name }),
+      t('projects.deleteJobConfirm', { name: privacyStore.visualPrivacyEnabled ? t('common.jobWithId', { id: job.id }) : job.name }),
       t('projects.deleteJob'),
       {
         cancelButtonText: t('common.cancel'),
@@ -639,7 +641,10 @@ async function confirmDeleteJob(job: JobCard) {
       <header class="topbar jobs-topbar">
         <div>
           <p class="eyebrow">{{ isProjectJobsMode ? t('projects.projectJobs') : t('projects.annotationProjects') }}</p>
-          <h2>{{ isProjectJobsMode ? `${projectTitle} / ${t('common.job')}` : t('navigation.projects') }}</h2>
+          <h2>
+            <template v-if="isProjectJobsMode"><span v-visual-privacy="'name'">{{ projectTitle }}</span> / {{ t('common.job') }}</template>
+            <template v-else>{{ t('navigation.projects') }}</template>
+          </h2>
         </div>
         <div class="jobs-topbar-actions">
           <el-button v-if="isProjectJobsMode" plain @click="backToProjects">
@@ -702,6 +707,7 @@ async function confirmDeleteJob(job: JobCard) {
               v-if="jobsStore.thumbnailUrl(project.thumbnail_url)"
               :src="jobsStore.thumbnailUrl(project.thumbnail_url)"
               :alt="`${project.name} thumbnail`"
+              v-visual-privacy="'media'"
             />
             <div v-else class="job-thumb-empty">
               <el-icon><Picture /></el-icon>
@@ -710,7 +716,7 @@ async function confirmDeleteJob(job: JobCard) {
 
           <div class="job-card-body">
             <div class="job-mainline">
-              <strong class="job-card-title">{{ project.name }}</strong>
+              <strong v-visual-privacy="'name'" class="job-card-title">{{ project.name }}</strong>
               <el-tag size="small" type="info">
                 {{ t('common.project') }}
               </el-tag>
@@ -758,6 +764,7 @@ async function confirmDeleteJob(job: JobCard) {
               v-if="jobsStore.thumbnailUrl(job.thumbnail_url)"
               :src="jobsStore.thumbnailUrl(job.thumbnail_url)"
               :alt="`${job.name} thumbnail`"
+              v-visual-privacy="'media'"
             />
             <div v-else class="job-thumb-empty">
               <el-icon><Picture /></el-icon>
@@ -766,7 +773,7 @@ async function confirmDeleteJob(job: JobCard) {
 
           <div class="job-card-body">
             <div class="job-card-header">
-              <h3 class="job-card-title" :title="job.name || t('projects.untitledJob')">
+              <h3 v-visual-privacy="'name'" class="job-card-title" :title="job.name || t('projects.untitledJob')">
                 {{ job.name || t('projects.untitledJob') }}
               </h3>
               <el-tag class="job-status-badge" size="small" :type="job.status === 'completed' ? 'success' : 'warning'">
@@ -775,7 +782,7 @@ async function confirmDeleteJob(job: JobCard) {
             </div>
             <span class="job-secondary">ID: {{ job.id }}</span>
             <div class="job-meta">
-              <span>{{ t('common.project') }}: {{ job.project_name ?? t('projects.noProject') }}</span>
+              <span>{{ t('common.project') }}: <span v-visual-privacy="'name'">{{ job.project_name ?? t('projects.noProject') }}</span></span>
               <span>{{ t('projects.framesCount', { count: job.frames }) }}</span>
             </div>
             <div class="job-card-actions">
@@ -837,7 +844,7 @@ async function confirmDeleteJob(job: JobCard) {
           <div>
             <p class="eyebrow">{{ t('jobImport.title') }}</p>
             <span class="import-current-job-label">{{ t('jobImport.currentJob') }}</span>
-            <h2>{{ selectedImportJob?.name || t('common.job') }}</h2>
+            <h2 v-visual-privacy="'name'">{{ selectedImportJob?.name || t('common.job') }}</h2>
           </div>
           <el-tag size="small" type="info">{{ t('common.jobWithId', { id: selectedImportJob?.id }) }}</el-tag>
         </header>
@@ -873,7 +880,7 @@ async function confirmDeleteJob(job: JobCard) {
             </p>
             <div v-if="importFiles.length" class="import-file-list">
               <div v-for="(file, index) in importFiles.slice(0, 8)" :key="fileKey(file)" class="import-file-row">
-                <span>{{ relativeFileName(file) }}</span>
+                <span v-visual-privacy="'name'">{{ relativeFileName(file) }}</span>
                 <button type="button" :aria-label="t('jobImport.removeFile')" @click="removeImportFile(index)">
                   {{ t('common.remove') }}
                 </button>
@@ -950,10 +957,10 @@ async function confirmDeleteJob(job: JobCard) {
                 >
                   {{ t('jobImport.requestedAssignedColor', { name: label.name, requested: label.requested_color ?? t('common.defaultValue'), assigned: label.color }) }}
                 </li>
-                <li v-for="item in importReport.skipped_items" :key="`${item.source}-${item.reason}`">
+                <li v-for="item in importReport.skipped_items" :key="`${item.source}-${item.reason}`" v-visual-privacy="'name'">
                   {{ item.source }}: {{ item.reason }}
                 </li>
-                <li v-for="errorItem in importReport.errors" :key="errorItem">
+                <li v-for="errorItem in importReport.errors" :key="errorItem" v-visual-privacy="'name'">
                   {{ errorItem }}
                 </li>
               </ul>
@@ -1126,6 +1133,7 @@ async function confirmDeleteJob(job: JobCard) {
                 v-if="jobsStore.thumbnailUrl(image.thumbnail_url) && !thumbnailFailed(image.id)"
                 :src="jobsStore.thumbnailUrl(image.thumbnail_url)"
                 :alt="image.filename"
+                v-visual-privacy="'media'"
                 loading="lazy"
                 @error="handleThumbnailError(image.id)"
               />
@@ -1134,7 +1142,7 @@ async function confirmDeleteJob(job: JobCard) {
               </div>
             </div>
             <div class="image-selector-meta">
-              <strong :title="image.filename">{{ image.filename }}</strong>
+              <strong v-visual-privacy="'name'" :title="image.filename">{{ image.filename }}</strong>
               <span>ID: {{ image.id }}</span>
               <span>{{ t('export.annotationStatus') }}: {{ image.annotation_count > 0 ? t('export.annotated') : t('export.unannotated') }}</span>
               <span>{{ t('export.annotationCount', { count: image.annotation_count }) }}</span>

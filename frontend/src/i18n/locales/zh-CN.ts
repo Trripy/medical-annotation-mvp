@@ -351,6 +351,12 @@ const zhCN: typeof enUS = {
     storageRoot: '存储根目录：{path}',
   },
   privacy: {
+    visual: {
+      enable: '一键脱敏',
+      disable: '关闭脱敏',
+      hidden: '已脱敏',
+      description: '模糊项目、任务和图像名称及画面，仅影响前端显示；原始数据和导出内容不变。',
+    },
     videoNames: {
       hide: '隐藏视频名',
       hidden: '视频名已隐藏',

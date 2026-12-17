@@ -612,6 +612,7 @@ function togglePlayback() {
       <section class="research-skill-center">
         <div class="research-skill-video-card">
           <video
+            v-visual-privacy="'media'"
             v-if="video"
             ref="videoRef"
             class="research-skill-video"

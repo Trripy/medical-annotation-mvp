@@ -8,6 +8,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import AnnotationCanvas from '../components/AnnotationCanvas.vue'
 import ObjectPanel from '../components/ObjectPanel.vue'
+import VisualPrivacyToggle from '../components/VisualPrivacyToggle.vue'
 import {
   SAM2_TRACK_FAILED_ERROR_PREFIX,
   useAnnotationStore,
@@ -3124,9 +3125,11 @@ function isTextEntryTarget(target: EventTarget | null) {
 
         <div>
           <p class="eyebrow">{{ t('frameAnnotation.annotationWorkspace') }}</p>
-          <h1 class="job-title">{{ job?.name ?? `Job ${jobId}` }}</h1>
+          <h1 v-visual-privacy="'name'" class="job-title">{{ job?.name ?? `Job ${jobId}` }}</h1>
           <p v-if="job" class="job-subtitle">ID: #{{ job.id }}</p>
         </div>
+
+        <VisualPrivacyToggle />
 
         <section class="tool-panel">
           <p class="panel-label">{{ t('frameAnnotation.tool') }}</p>
@@ -3287,7 +3290,7 @@ function isTextEntryTarget(target: EventTarget | null) {
               type="button"
               @click="goToImage(index)"
             >
-              <span>{{ index + 1 }}. {{ image.filename }}</span>
+              <span>{{ index + 1 }}. <span v-visual-privacy="'name'">{{ image.filename }}</span></span>
               <span class="frame-choice-badges">
                 <span
                   v-if="classificationFrameBadge(image.id)"
@@ -3323,7 +3326,7 @@ function isTextEntryTarget(target: EventTarget | null) {
     <section class="annotate-stage annotation-main">
       <header class="annotate-stage-bar">
         <div class="annotate-stage-title">
-          <strong>{{ currentImage?.filename ?? t('frameAnnotation.noImage') }}</strong>
+          <strong v-visual-privacy="'name'">{{ currentImage?.filename ?? t('frameAnnotation.noImage') }}</strong>
           <span v-if="currentImage">
             {{ currentImage.width }} x {{ currentImage.height }} · {{ currentImageNumber }} / {{ totalImages }}
           </span>
@@ -3585,7 +3588,7 @@ function isTextEntryTarget(target: EventTarget | null) {
             <h3>{{ t('frameAnnotation.tracking.selectedObject') }}</h3>
             <p>{{ t('frameAnnotation.tracking.label') }}: {{ trackingDialogTargetLabel?.name ?? t('common.unknown') }}</p>
             <p>{{ t('frameAnnotation.tracking.currentFrame') }}: {{ currentImageNumber }} / {{ totalImages }}</p>
-            <p>{{ t('frameAnnotation.tracking.image') }}: {{ currentImage?.filename ?? t('common.unknown') }}</p>
+            <p>{{ t('frameAnnotation.tracking.image') }}: <span v-visual-privacy="'name'">{{ currentImage?.filename ?? t('common.unknown') }}</span></p>
           </section>
 
           <section class="track-sam2-section">
@@ -3845,7 +3848,7 @@ function isTextEntryTarget(target: EventTarget | null) {
                     {{ result.frame_index }}
                     <span v-if="isTrackingReviewFrame(result.frame_index)" class="tracking-review-tag review">{{ t('frameAnnotation.tracking.review') }}</span>
                   </span>
-                  <span>{{ result.filename }}</span>
+                  <span v-visual-privacy="'name'">{{ result.filename }}</span>
                   <span>{{ formatPropagationDirection(result.propagation_direction) }}</span>
                   <span>
                     <span class="tracking-review-tag" :class="result.status">{{ formatTrackingResultStatus(result.status) }}</span>
@@ -3902,7 +3905,7 @@ function isTextEntryTarget(target: EventTarget | null) {
           <div>
             <p class="eyebrow">{{ t('frameAnnotation.manageLabels') }}</p>
             <h2>{{ t('frameAnnotation.manageLabels') }}</h2>
-            <span>{{ job?.name ?? `Job ${jobId}` }}</span>
+            <span v-visual-privacy="'name'">{{ job?.name ?? `Job ${jobId}` }}</span>
           </div>
           <el-button :disabled="labelActionLoading" @click="closeLabelManager">{{ t('common.close') }}</el-button>
         </header>
@@ -4043,7 +4046,7 @@ function isTextEntryTarget(target: EventTarget | null) {
           <div>
             <p class="eyebrow">{{ t('jobLayerOrder.shortTitle') }}</p>
             <h2>{{ t('jobLayerOrder.title') }}</h2>
-            <span>{{ t('jobLayerOrder.currentJob', { name: job?.name ?? `Job ${jobId}`, id: jobId }) }}</span>
+            <span v-visual-privacy="'name'">{{ t('jobLayerOrder.currentJob', { name: job?.name ?? `Job ${jobId}`, id: jobId }) }}</span>
           </div>
           <el-button :disabled="layerRuleSaving" @click="closeLayerRuleDialog">{{ t('common.close') }}</el-button>
         </header>

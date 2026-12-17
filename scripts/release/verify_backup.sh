@@ -27,7 +27,7 @@ cleanup() {
 trap cleanup EXIT
 compose exec -T db psql -U "$(database_user)" -d postgres -v ON_ERROR_STOP=1 \
     -c "CREATE DATABASE ${temporary_db}" >/dev/null
-compose exec -T db pg_restore --no-owner --no-privileges -d "${temporary_db}" < "${dump_path}"
+compose exec -T db pg_restore -U "$(database_user)" --no-owner --no-privileges -d "${temporary_db}" < "${dump_path}"
 compose exec -T db psql -U "$(database_user)" -d "${temporary_db}" -v ON_ERROR_STOP=1 -Atqc \
     "SELECT version_num FROM alembic_version LIMIT 1" >/dev/null
 for table_name in jobs images annotations research_videos research_phase_annotation_sets research_skill_assessments; do

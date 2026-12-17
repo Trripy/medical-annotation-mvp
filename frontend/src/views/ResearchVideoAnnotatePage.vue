@@ -1372,7 +1372,7 @@ function startDevMeasure(name: string) {
     <section class="annotate-stage annotation-main">
       <header class="annotate-stage-bar research-video-stage-bar">
         <div class="annotate-stage-title research-video-stage-compact-title">
-          <strong>{{ getResearchVideoFrameDisplayName(currentFrame, hideResearchVideoNames, locale) || t('common.frameWithNumber', { number: currentFrameNumber }) }}</strong>
+          <strong v-visual-privacy="'name'">{{ getResearchVideoFrameDisplayName(currentFrame, hideResearchVideoNames, locale) || t('common.frameWithNumber', { number: currentFrameNumber }) }}</strong>
         </div>
         <div class="annotation-toolbar">
           <div class="toolbar-group toolbar-group-frames">
@@ -1475,7 +1475,7 @@ function startDevMeasure(name: string) {
 
             <div v-if="isPlayerCollapsed" class="research-player-compact-bar">
               <div class="research-player-compact-meta">
-                <strong :title="videoDisplayName">
+                <strong v-visual-privacy="'name'" :title="videoDisplayName">
                   {{ videoDisplayName }}
                 </strong>
                 <span>{{ compactVideoTimeText }} / {{ totalVideoTimeText }}</span>
@@ -1495,6 +1495,7 @@ function startDevMeasure(name: string) {
             <div class="research-player-pane-body" :class="{ 'is-visually-collapsed': isPlayerCollapsed }">
               <div class="research-video-container">
                 <video
+                  v-visual-privacy="'media'"
                   v-if="video?.file_url"
                   ref="videoRef"
                   class="research-video-element"
@@ -1605,7 +1606,7 @@ function startDevMeasure(name: string) {
           <div>
             <p class="eyebrow">{{ t('frameAnnotation.researchLabels') }}</p>
             <h2>{{ t('frameAnnotation.manageLabels') }}</h2>
-            <span>{{ videoDisplayName }}</span>
+            <span v-visual-privacy="'name'">{{ videoDisplayName }}</span>
           </div>
           <el-button :disabled="labelActionLoading" @click="closeLabelManager">{{ t('common.close') }}</el-button>
         </header>
